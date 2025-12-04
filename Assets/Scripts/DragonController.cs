@@ -6,13 +6,13 @@ using UnityEngine;
 public class DragonController : MonoBehaviour
 {
     [SerializeField] private float DragonSpeed;
-    private Rigidbody rigidbody;
+    private Rigidbody rb;
     private FixedJoystick fixedJoystick;
 
     private void OnEnable()
     {
         fixedJoystick = GetComponent<FixedJoystick>();
-        rigidbody = GetComponent<Rigidbody>();
+        rb = GetComponent<Rigidbody>();
     }
 
     private void FixedUpdate()
@@ -22,7 +22,7 @@ public class DragonController : MonoBehaviour
 
         Vector3 movement = new Vector3(xval, 0, yval);
 
-        rigidbody.velocity = movement * DragonSpeed;
+        rb.velocity = movement * DragonSpeed;
         if (xval != 0 && yval != 0)
         {
             transform.eulerAngles = new Vector3(transform.eulerAngles.x, Mathf.Atan2(xval, yval) * Mathf.Rad2Deg, transform.eulerAngles.z);
